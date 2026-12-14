@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="mr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>टेंडर गुरुकिल्ली (Tender Gurukilli) | Er. Kalpesh S. Wagh - Sirisha Enterprises</title>
+    
+    <!-- Google Fonts: Noto Sans Devanagari & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', 'Poppins', 'sans-serif'],
+                        english: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#102A43',
+                            900: '#0A192F',
+                            950: '#060F1E',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    },
+                    boxShadow: {
+                        'book': '20px 20px 45px rgba(0, 0, 0, 0.55), -3px 0 10px rgba(255, 255, 255, 0.1) inset',
+                        'gold-glow': '0 10px 25px -5px rgba(245, 158, 11, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom 3D Book Mockup Styling */
+        .book-container {
+            perspective: 1200px;
+        }
+        .book-3d {
+            transform: rotateY(-18deg) rotateX(4deg);
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        .book-container:hover .book-3d {
+            transform: rotateY(-8deg) rotateX(2deg) scale(1.02);
+        }
+        .book-spine {
+            position: absolute;
+            left: -24px;
+            top: 2px;
+            bottom: 2px;
+            width: 26px;
+            background: linear-gradient(to right, #060F1E, #1E3A8A, #0A192F);
+            transform: rotateY(-75deg);
+            transform-origin: right;
+            border-radius: 4px 0 0 4px;
+        }
+        .book-pages {
+            position: absolute;
+            right: -12px;
+            top: 6px;
+            bottom: 6px;
+            width: 14px;
+            background: repeating-linear-gradient(
+                to right,
+                #f8fafc 0px,
+                #e2e8f0 2px,
+                #ffffff 3px
+            );
+            transform: rotateY(75deg);
+            transform-origin: left;
+            border-radius: 0 3px 3px 0;
+        }
+        
+        /* Subtle Pulse Animation for CTA */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+            100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+        .btn-pulse {
+            animation: pulse-ring 2.2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-400 selection:text-navy-950 pb-20 md:pb-0">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-navy-950 text-center py-2 px-4 text-xs sm:text-sm font-bold tracking-wide shadow-sm">
+        <i class="fa-solid fa-fire text-red-700 mr-1.5"></i> 
+        स्पेशल लाँच ऑफर! <span class="line-through opacity-75 mx-1 font-english">₹99</span> चे ई-बुक आज फक्त <span class="bg-navy-950 text-amber-400 px-2 py-0.5 rounded-md mx-1 font-english">₹69</span> मध्ये!
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur-md border-b border-slate-800 text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-navy-950 font-extrabold shadow-md">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-base sm:text-lg tracking-tight text-white block leading-none">टेंडर गुरुकिल्ली</span>
+                    <span class="text-[11px] text-amber-400 font-english tracking-wider uppercase block mt-0.5">Sirisha Enterprises</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#chapters" class="hover:text-amber-400 transition">ई-बुकमध्ये काय आहे?</a>
+                <a href="#audience" class="hover:text-amber-400 transition">कोणासाठी उपयुक्त?</a>
+                <a href="#author" class="hover:text-amber-400 transition">लेखकाविषयी</a>
+                <a href="#faq" class="hover:text-amber-400 transition">शंका व उत्तरे (FAQ)</a>
+            </nav>
+
+            <!-- Direct Razorpay Header CTA -->
+            <a href="https://rzp.io/rzp/nKr1GCO" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-gold-glow transition transform active:scale-95 flex items-center gap-2">
+                <span>आताच खरेदी करा</span>
+                <span class="bg-navy-950 text-amber-400 px-1.5 py-0.5 rounded text-xs font-english">₹69</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 text-white pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <!-- Decorative Background Grid & Glow -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#FBBF24 1px, transparent 1px); background-size: 28px 28px;"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Copy & Direct Razorpay CTA -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <!-- Trust Pill -->
+                    <div class="inline-flex items-center gap-2 bg-white/10 border border-amber-400/30 rounded-full px-4 py-1.5 text-xs sm:text-sm text-amber-300 font-medium">
+                        <i class="fa-solid fa-award text-amber-400"></i>
+                        <span>महाराष्ट्रातील Electrical, Civil व Solar कॉन्ट्रॅक्टर्ससाठी खास मार्गदर्शक</span>
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                        शासकीय टेंडर आणि <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 font-english">GeM Portal</span> वर कामे मिळवण्याचे <span class="underline decoration-amber-500 decoration-4 underline-offset-8">खात्रीशीर तंत्र!</span>
+                    </h1>
+
+                    <!-- Sub-headline -->
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        टेंडर भरताना कागदपत्रांची चूक होते का? <strong class="text-white">BOQ रेट कसे काढायचे</strong> किंवा <strong class="text-white">GeM पोर्टलवर बिडिंग</strong> कसे करायचे हे समजत नाही का? अनुभवातून तयार केलेले हे <span class="text-amber-400 font-bold">२५+ पानांचे प्रॅक्टिकल ई-बुक</span> तुमचा कॉन्ट्रॅक्टिंग व्यवसाय नव्या उंचीवर नेईल.
+                    </p>
+
+                    <!-- Key Highlights Pills -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-3 text-xs sm:text-sm text-slate-200">
+                        <span class="flex items-center gap-1.5 bg-navy-950/70 border border-slate-700 px-3 py-1.5 rounded-lg">
+                            <i class="fa-solid fa-circle-check text-emerald-400"></i> सोप्या मराठी भाषेत
+                        </span>
+                        <span class="flex items-center gap-1.5 bg-navy-950/70 border border-slate-700 px-3 py-1.5 rounded-lg">
+                            <i class="fa-solid fa-circle-check text-emerald-400"></i> २५+ पानांची प्रॅक्टिकल माहिती
+                        </span>
+                        <span class="flex items-center gap-1.5 bg-navy-950/70 border border-slate-700 px-3 py-1.5 rounded-lg">
+                            <i class="fa-solid fa-shield-halved text-amber-400"></i> Razorpay पेमेंटनंतर ऑटोमॅटिक PDF
+                        </span>
+                    </div>
+
+                    <!-- Price & Direct Razorpay CTA Box -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5">
+                        <a href="https://rzp.io/rzp/nKr1GCO" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto btn-pulse bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-navy-950 font-extrabold text-lg sm:text-xl px-8 py-4 rounded-2xl shadow-gold-glow transition transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-3">
+                            <span>आताच खरेदी करा (₹69)</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <!-- Price Tag -->
+                        <div class="flex items-center gap-3 bg-white/5 border border-white/10 px-4 py-2.5 rounded-2xl">
+                            <div>
+                                <span class="text-xs text-slate-400 block">मूळ किंमत: <span class="line-through text-red-400 font-english">₹99</span></span>
+                                <span class="text-2xl sm:text-3xl font-extrabold text-amber-400 font-english">₹69 <span class="text-sm font-sans font-bold text-white">फक्त!</span></span>
+                            </div>
+                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-2.5 py-1 rounded-lg">
+                                ३०% सूट
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Razorpay Security & Delivery Assurance -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs text-slate-300 pt-1">
+                        <span class="flex items-center gap-1.5 text-emerald-400 font-semibold">
+                            <i class="fa-solid fa-lock"></i> १००% सुरक्षित पेमेंट (Razorpay)
+                        </span>
+                        <span class="text-slate-600">•</span>
+                        <span>UPI, GPay, PhonePe, Paytm व Cards उपलब्ध • पेमेंट यशस्वी होताच PDF लगेच उघडेल</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: 3D Book Mockup -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <div class="book-container relative py-4">
+                        <!-- Floating Badge -->
+                        <div class="absolute -top-2 -right-4 z-20 bg-gradient-to-br from-red-600 to-rose-700 text-white w-20 h-20 rounded-full flex flex-col items-center justify-center shadow-xl border-2 border-amber-300 rotate-12">
+                            <span class="text-[10px] uppercase font-bold tracking-wider">फक्त</span>
+                            <span class="text-2xl font-extrabold font-english leading-none">₹69</span>
+                            <span class="text-[9px] text-amber-200">PDF ई-बुक</span>
+                        </div>
+
+                        <!-- 3D Book Cover -->
+                        <a href="https://rzp.io/rzp/nKr1GCO" target="_blank" rel="noopener noreferrer" class="block">
+                            <div class="book-3d relative w-64 sm:w-72 h-96 sm:h-[420px] rounded-r-2xl rounded-l-sm bg-gradient-to-br from-navy-900 via-blue-950 to-navy-950 border-2 border-amber-400/60 shadow-book flex flex-col justify-between p-6 text-white select-none">
+                                <!-- Book Spine & Pages Effect -->
+                                <div class="book-spine"></div>
+                                <div class="book-pages"></div>
+
+                                <!-- Decorative Top Pattern -->
+                                <div>
+                                    <div class="flex items-center justify-between border-b border-amber-400/30 pb-3">
+                                        <span class="text-[10px] font-english tracking-widest uppercase text-amber-400 font-semibold">Practical Guide</span>
+                                        <span class="bg-amber-400/20 text-amber-300 text-[10px] px-2 py-0.5 rounded font-bold">२५+ पाने</span>
+                                    </div>
+
+                                    <!-- Book Icon Emblem -->
+                                    <div class="mt-5 w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-navy-950 text-2xl shadow-lg mx-auto">
+                                        <i class="fa-solid fa-key"></i>
+                                    </div>
+
+                                    <!-- Main Title on Cover -->
+                                    <div class="text-center mt-4">
+                                        <h2 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-amber-400 to-amber-500 tracking-tight leading-snug">
+                                            टेंडर गुरुकिल्ली
+                                        </h2>
+                                        <p class="font-english text-xs tracking-[0.2em] text-amber-300/90 uppercase mt-1 font-semibold">
+                                            TENDER GURUKILLI
+                                        </p>
+                                    </div>
+
+                                    <!-- Subtitle Box -->
+                                    <div class="mt-4 bg-white/5 border border-amber-400/20 rounded-xl p-3 text-center">
+                                        <p class="text-xs text-slate-200 leading-relaxed">
+                                            शासकीय व खाजगी <span class="text-amber-400 font-semibold">Electrical / Civil</span> टेंडर आणि <span class="text-amber-400 font-semibold font-english">GeM Portal</span> वर यशस्वी होण्याचे संपूर्ण मार्गदर्शक
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Author Footer on Book Cover -->
+                                <div class="border-t border-amber-400/30 pt-3 flex items-center justify-between">
+                                    <div>
+                                        <span class="text-[10px] text-slate-400 block">लेखक:</span>
+                                        <span class="text-xs font-bold text-white font-english">Er. Kalpesh S. Wagh</span>
+                                        <span class="text-[10px] text-amber-400 block">सिरीषा एंटरप्रायझेस</span>
+                                    </div>
+                                    <div class="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 text-xs">
+                                        <i class="fa-solid fa-bolt"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-3 flex items-center gap-1.5">
+                        <i class="fa-solid fa-mobile-screen-button text-amber-400"></i> मोबाईल, लॅपटॉप आणि टॅबलेटवर सहज वाचण्यायोग्य PDF
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PAIN POINTS / WHY THIS BOOK SECTION -->
+    <section class="py-14 sm:py-20 bg-white border-b border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-600 font-bold text-xs sm:text-sm uppercase tracking-wider">कॉन्ट्रॅक्टर्सच्या खऱ्या समस्या</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950 mt-2">
+                    तुम्हालाही टेंडर भरताना या अडचणी येतात का?
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-red-50/60 border border-red-100">
+                    <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-navy-950 text-base">टेंडर कागदपत्रे (Tender Document) न समजणे</h3>
+                        <p class="text-sm text-slate-600 mt-1">इंग्रजीतील किचकट अटी आणि शर्तींमुळे महत्त्वाची कागदपत्रे राहून जातात आणि टेंडर <span class="font-semibold text-red-600">Technical Bid</span> मध्येच बाद होते.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-red-50/60 border border-red-100">
+                    <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-navy-950 text-base">BOQ आणि अचूक रेट काढण्याची भीती</h3>
+                        <p class="text-sm text-slate-600 mt-1">कमी रेट टाकल्यास नुकसान होते आणि जास्त रेट टाकल्यास टेंडर मिळत नाही. नफा ठेवून योग्य कोटेशन कसे द्यावे हे कळत नाही.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-red-50/60 border border-red-100">
+                    <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-navy-950 text-base">GeM Portal रजिस्ट्रेशन आणि बिडिंगमधील गोंधळ</h3>
+                        <p class="text-sm text-slate-600 mt-1">Vendor Assessment, OEM Authorization, Catalog Upload आणि L1 बिडिंग कसे करावे याची अचूक माहिती नसणे.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-red-50/60 border border-red-100">
+                    <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-navy-950 text-base">EMD, SD आणि कागदपत्रांची अनावश्यक धावपळ</h3>
+                        <p class="text-sm text-slate-600 mt-1">MSME / Udyam सर्टिफिकेटद्वारे EMD सूट कशी मिळवावी आणि बँक गॅरंटी / SD चे नियम काय आहेत याची माहिती नसणे.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solution Banner -->
+            <div class="mt-10 bg-navy-950 text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-amber-500/30">
+                <div class="space-y-1 text-center md:text-left">
+                    <span class="text-amber-400 font-bold text-xs uppercase tracking-wider">या सर्व प्रश्नांचे एकच उत्तर!</span>
+                    <h3 class="text-xl sm:text-2xl font-bold">या सर्व समस्यांवर मात करण्यासाठी वाचा <span class="text-amber-400">"टेंडर गुरुकिल्ली"</span></h3>
+                    <p class="text-slate-300 text-sm">कोणत्याही एजंटला हजारो रुपये न देता स्वतः टेंडर भरायला शिका!</p>
+                </div>
+                <a href="https://rzp.io/rzp/nKr1GCO" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-amber-500 hover:bg-amber-400 text-navy-950 font-extrabold px-6 py-3.5 rounded-xl transition shadow-gold-glow">
+                    आताच खरेदी करा (₹69) <i class="fa-solid fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAPTERS & HIGHLIGHTS SECTION -->
+    <section id="chapters" class="py-16 sm:py-24 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block bg-amber-100 text-amber-800 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+                    संपूर्ण अभ्यासक्रम (२५+ पाने)
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-950">
+                    या ई-बुकमध्ये काय शिकायला मिळेल?
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                    नवीन व्यवसायाची नोंदणी करण्यापासून ते पहिले शासकीय बिल पास होईपर्यंतची सर्व स्टेप-बाय-स्टेप माहिती.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Chapter 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 hover:border-amber-400 hover:shadow-md transition group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-navy-950 text-amber-400 text-xs font-bold px-3 py-1 rounded-lg">प्रकरण ०१</span>
+                        <i class="fa-solid fa-globe text-2xl text-amber-500 group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-950 mb-2">GeM Portal रजिस्ट्रेशन आणि बिडिंग</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        <strong class="text-navy-900 font-english">Government e-Marketplace (GeM)</strong> वर सेलर अकाउंट कसे उघडावे, प्रोफाइल १००% पूर्ण कसे करावे, Vendor Assessment आणि L1 बिडिंगची अचूक पद्धत.
+                    </p>
+                </div>
+
+                <!-- Chapter 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 hover:border-amber-400 hover:shadow-md transition group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-navy-950 text-amber-400 text-xs font-bold px-3 py-1 rounded-lg">प्रकरण ०२</span>
+                        <i class="fa-solid fa-magnifying-glass-chart text-2xl text-amber-500 group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-950 mb-2">Mahatenders / PWD / MSEDCL ई-टेंडरिंग</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        महाटेंडर (MahaTenders), सार्वजनिक बांधकाम विभाग (PWD) व महावितरणच्या ई-टेंडरमधील <strong class="text-navy-900">Eligibility Criteria, Turnover आणि DSC</strong> द्वारे ऑनलाइन बिडिंग प्रक्रिया.
+                    </p>
+                </div>
+
+                <!-- Chapter 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 hover:border-amber-400 hover:shadow-md transition group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-navy-950 text-amber-400 text-xs font-bold px-3 py-1 rounded-lg">प्रकरण ०३</span>
+                        <i class="fa-solid fa-calculator text-2xl text-amber-500 group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-950 mb-2">BOQ आणि अचूक रेट कॅल्क्युलेशन</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        मटेरियल कॉस्ट, लेबर चार्ज, वाहतूक, GST आणि स्वतःचा नफा (Profit Margin) जोडून <strong class="text-navy-900">L1 (Lowest Bidder)</strong> येण्यासाठी रेट कसे ठरवावेत याचे प्रॅक्टिकल सूत्र.
+                    </p>
+                </div>
+
+                <!-- Chapter 4 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 hover:border-amber-400 hover:shadow-md transition group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-navy-950 text-amber-400 text-xs font-bold px-3 py-1 rounded-lg">प्रकरण ०४</span>
+                        <i class="fa-solid fa-file-signature text-2xl text-amber-500 group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-950 mb-2">Udyam, GST आणि आवश्यक कागदपत्रे</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        शासकीय टेंडरसाठी लागणारे <strong class="text-navy-900">Udyam (MSME), GST, Shop Act, Electrical Contractor License, PAN</strong> आणि बँक कागदपत्रांची संपूर्ण यादी.
+                    </p>
+                </div>
+
+                <!-- Chapter 5 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 hover:border-amber-400 hover:shadow-md transition group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-navy-950 text-amber-400 text-xs font-bold px-3 py-1 rounded-lg">प्रकरण ०५</span>
+                        <i class="fa-solid fa-shield-halved text-2xl text-amber-500 group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-950 mb-2">EMD, SD आणि MSME सूटचे नियम</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Earnest Money Deposit (EMD) आणि Security Deposit (SD) म्हणजे काय? <strong class="text-navy-900">MSME सर्टिफिकेटचा</strong> वापर करून EMD मध्ये १००% सूट कशी मिळवावी.
+                    </p>
+                </div>
+
+                <!-- Chapter 6 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 hover:border-amber-400 hover:shadow-md transition group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-navy-950 text-amber-400 text-xs font-bold px-3 py-1 rounded-lg">प्रकरण ०६</span>
+                        <i class="fa-solid fa-file-invoice-dollar text-2xl text-amber-500 group-hover:scale-110 transition"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-950 mb-2">Work Order मिळाल्यानंतर काम व बिलिंग</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        टेंडर रिजेक्ट होण्यामागील १० प्रमुख कारणे टाळून <strong class="text-navy-900">Work Order</strong> मिळाल्यानंतर कामाची पूर्तता, मोजमाप पुस्तिका (MB) आणि शासकीय बिलिंग कसे करावे.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TARGET AUDIENCE SECTION -->
+    <section id="audience" class="py-16 sm:py-24 bg-navy-950 text-white relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-amber-400 font-bold text-xs sm:text-sm uppercase tracking-wider">कोणासाठी उपयुक्त?</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">
+                    हे ई-बुक कोणासाठी आहे?
+                </h2>
+                <p class="text-slate-300 mt-3 text-base">
+                    तुम्ही खालीलपैकी कोणत्याही श्रेणीत येत असाल, तर हे ई-बुक तुमच्यासाठी अत्यंत मोलाचे ठरेल:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Card 1 -->
+                <div class="bg-navy-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl p-7 transition">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 text-2xl mb-5">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">नवीन Electrical, Civil व Solar कॉन्ट्रॅक्टर्स</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        ज्यांनी नुकतेच कॉन्ट्रॅक्टिंग लायसन्स काढले आहे आणि ज्यांना ग्रामपंचायत, नगरपरिषद, सार्वजनिक बांधकाम विभाग (PWD) किंवा महावितरणची कामे मिळवायची आहेत.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-navy-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl p-7 transition">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 text-2xl mb-5">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">सुशिक्षित तरुण व इंजिनिअर्स</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        ज्यांना नोकरीच्या मागे न लागता स्वतःचा स्वतंत्र कॉन्ट्रॅक्टिंग, सोलर इंस्टॉलेशन किंवा शासकीय सप्लाय व्यवसाय कमी भांडवलात सुरू करायचा आहे.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-navy-900/90 border border-slate-800 hover:border-amber-400/50 rounded-2xl p-7 transition">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 text-2xl mb-5">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">लहान व्यावसायिक व मटेरियल सप्लायर्स</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        जे सध्या खाजगी मार्केटमध्ये काम करत आहेत आणि ज्यांना <span class="text-amber-400 font-english">GeM Portal</span> द्वारे शासकीय कार्यालयांना मटेरियल व सर्व्हिसेस सप्लाय करायच्या आहेत.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUTHOR SECTION -->
+    <section id="author" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="bg-gradient-to-br from-slate-50 to-amber-50/40 border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- Author Avatar / Emblem -->
+                    <div class="md:col-span-4 flex flex-col items-center text-center">
+                        <div class="relative">
+                            <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-br from-navy-900 via-navy-800 to-blue-950 border-4 border-amber-400 shadow-xl flex flex-col items-center justify-center text-white p-4">
+                                <i class="fa-solid fa-user-tie text-4xl sm:text-5xl text-amber-400 mb-2"></i>
+                                <span class="text-[10px] font-english tracking-widest uppercase text-slate-300">B.Tech Electrical</span>
+                            </div>
+                            <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-amber-500 text-navy-950 text-xs font-extrabold px-3 py-1 rounded-full shadow whitespace-nowrap">
+                                अनुभवी मार्गदर्शक
+                            </div>
+                        </div>
+                        <div class="mt-5">
+                            <h3 class="text-xl font-extrabold text-navy-950 font-english">Er. Kalpesh S. Wagh</h3>
+                            <p class="text-xs font-semibold text-amber-700 mt-0.5">B.Tech (Electrical Engineering)</p>
+                            <p class="text-xs text-slate-500 mt-1">प्रोप्रायटर - सिरीषा एंटरप्रायझेस (भुसावळ, महाराष्ट्र)</p>
+                        </div>
+                    </div>
+
+                    <!-- Author Bio -->
+                    <div class="md:col-span-8 space-y-4 text-center md:text-left">
+                        <span class="inline-block bg-navy-950 text-amber-400 text-xs font-bold px-3 py-1 rounded-lg">
+                            लेखकाविषयी
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950">
+                            प्रत्यक्ष कामाच्या अनुभवातून लिहिलेले मार्गदर्शन!
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            नमस्कार! मी <strong class="text-navy-950">इंजि. कल्पेश एस. वाघ</strong> (<span class="font-english">B.Tech Electrical</span>), <strong class="text-navy-950">सिरीषा एंटरप्रायझेस (Sirisha Enterprises)</strong> चा संस्थापक. गेल्या अनेक वर्षांपासून मी शासकीय आणि खाजगी Electrical व Solar कॉन्ट्रॅक्टिंग तसेच <span class="font-english font-semibold text-navy-900">GeM Portal</span> टेंडरिंग क्षेत्रात प्रत्यक्ष कार्यरत आहे.
+                        </p>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            सुरुवातीच्या काळात योग्य माहिती नसल्यामुळे अनेक होतकरू तरुण व नवीन कॉन्ट्रॅक्टर्सची टेंडर्स बाद होतात किंवा एजंट्सकडून त्यांची फसवणूक होते. माझ्या प्रत्यक्ष अनुभवातून शिकलेल्या सर्व गोष्टी सोप्या मराठीत तुमच्यापर्यंत पोहोचवण्यासाठी मी हे <strong class="text-navy-950">"टेंडर गुरुकिल्ली"</strong> ई-बुक तयार केले आहे.
+                        </p>
+
+                        <!-- Credentials Grid -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+                                <span class="text-lg font-extrabold text-navy-950 block font-english">B.Tech</span>
+                                <span class="text-xs text-slate-500">Electrical Engineer</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+                                <span class="text-lg font-extrabold text-amber-600 block font-english">GeM & Govt</span>
+                                <span class="text-xs text-slate-500">Electrical व Solar अनुभव</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 text-center col-span-2 sm:col-span-1">
+                                <span class="text-lg font-extrabold text-emerald-600 block">सिरीषा एंटरप्रायझेस</span>
+                                <span class="text-xs text-slate-500">भुसावळ, महाराष्ट्र</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIAL OFFER & VERIFIED RAZORPAY DELIVERY SECTION -->
+    <section class="py-16 bg-gradient-to-b from-slate-100 to-white border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <div class="bg-navy-950 text-white rounded-3xl p-8 sm:p-12 shadow-2xl border-2 border-amber-400/50 relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-amber-500 text-navy-950 font-extrabold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
+                    मर्यादित कालावधी ऑफर
+                </div>
+
+                <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                    एक चहा-नाश्त्याच्या खर्चात शिका <span class="text-amber-400">लाखो रुपयांची टेंडर्स</span> भरण्याची कला!
+                </h2>
+                <p class="text-slate-300 mt-3 text-sm sm:text-base max-w-xl mx-auto">
+                    कन्सल्टंटला एका टेंडरसाठी ₹२,००० ते ₹५,००० देण्यापेक्षा स्वतः सक्षम व्हा. खालील बटनावर क्लिक करून Razorpay द्वारे सुरक्षित पेमेंट करा.
+                </p>
+
+                <!-- Price Card -->
+                <div class="my-8 inline-block bg-white/5 border border-white/15 rounded-2xl px-8 py-6">
+                    <div class="text-slate-400 text-sm">मूळ किंमत: <span class="line-through text-red-400 font-english text-base">₹99</span></div>
+                    <div class="text-5xl sm:text-6xl font-extrabold text-amber-400 font-english my-1">
+                        ₹69 <span class="text-lg font-sans font-bold text-white">फक्त</span>
+                    </div>
+                    <div class="text-xs text-emerald-400 font-medium mt-1">
+                        <i class="fa-solid fa-lock mr-1"></i> वन-टाईम पेमेंट • पेमेंट कन्फर्मेशननंतर ऑटोमॅटिक PDF अ‍ॅक्सेस
+                    </div>
+                </div>
+
+                <div>
+                    <a href="https://rzp.io/rzp/nKr1GCO" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full sm:w-auto btn-pulse bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-navy-950 font-extrabold text-lg sm:text-xl px-10 py-4 rounded-2xl shadow-gold-glow transition transform hover:-translate-y-0.5">
+                        <span>आताच खरेदी करा (₹69)</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-base"></i>
+                    </a>
+                </div>
+
+                <!-- Razorpay Security & Delivery Assurance Box -->
+                <div class="mt-6 bg-white/5 border border-white/10 rounded-2xl p-4 max-w-2xl mx-auto text-xs text-slate-300 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-center gap-3 font-semibold text-white mb-1">
+                        <span class="flex items-center gap-1.5 text-emerald-400"><i class="fa-solid fa-shield-check"></i> १००% सुरक्षित पेमेंट (Razorpay)</span>
+                        <span>•</span>
+                        <span>UPI / GPay / PhonePe / Paytm / Cards</span>
+                    </div>
+                    <p class="text-slate-400">
+                        पेमेंट पूर्णपणे यशस्वी झाल्यानंतर तुम्हाला त्वरित अधिकृत ई-बुक PDF उघडून डाउनलोड करता येईल आणि ईमेलवर पावतीही प्राप्त होईल.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ ACCORDION SECTION -->
+    <section id="faq" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+                <span class="text-amber-600 font-bold text-xs uppercase tracking-wider">नेहमी विचारले जाणारे प्रश्न</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950 mt-1">
+                    तुमच्या मनातील शंका व त्यांची उत्तरे (FAQ)
+                </h2>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- FAQ 1 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(1)" class="w-full flex items-center justify-between p-5 text-left bg-slate-50 hover:bg-slate-100 transition font-bold text-navy-950 text-sm sm:text-base cursor-pointer">
+                        <span>१. पेमेंट केल्यानंतर ई-बुक PDF कसे मिळेल?</span>
+                        <i id="faq-icon-1" class="fa-solid fa-chevron-down text-amber-600 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-1" class="hidden p-5 text-sm text-slate-600 bg-white border-t border-slate-100 leading-relaxed">
+                        तुम्ही <strong class="text-navy-950">"आताच खरेदी करा (₹69)"</strong> बटनावर क्लिक करून Razorpay द्वारे पेमेंट पूर्ण करताच, पेमेंट यशस्वी झाल्यावर लगेच स्क्रीनवर <strong class="text-navy-950">२५+ पानांचे PDF ई-बुक</strong> आपोआप उघडेल. ते तुम्ही तुमच्या मोबाईल किंवा लॅपटॉपमध्ये सेव्ह करू शकता. (हे डिजिटल ई-बुक आहे, घरपोच कुरिअरने येणार नाही.)
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(2)" class="w-full flex items-center justify-between p-5 text-left bg-slate-50 hover:bg-slate-100 transition font-bold text-navy-950 text-sm sm:text-base cursor-pointer">
+                        <span>२. हे ई-बुक कोणत्या भाषेत आहे आणि मोबाईलवर वाचता येईल का?</span>
+                        <i id="faq-icon-2" class="fa-solid fa-chevron-down text-amber-600 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-2" class="hidden p-5 text-sm text-slate-600 bg-white border-t border-slate-100 leading-relaxed">
+                        होय! हे संपूर्ण ई-बुक अगदी साध्या व सोप्या <strong class="text-navy-950">मराठी भाषेत</strong> लिहिले असून तांत्रिक इंग्रजी संज्ञा (GeM, BOQ, EMD, SD, Udyam) मराठीत समजावून सांगितल्या आहेत. हे PDF स्वरूपात असल्यामुळे कोणत्याही Android, iPhone मोबाईल किंवा लॅपटॉपवर सहज वाचता येते.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(3)" class="w-full flex items-center justify-between p-5 text-left bg-slate-50 hover:bg-slate-100 transition font-bold text-navy-950 text-sm sm:text-base cursor-pointer">
+                        <span>३. मी अगदी नवीन आहे, मला टेंडरिंगचा अनुभव नाही. हे पुस्तक मला समजेल का?</span>
+                        <i id="faq-icon-3" class="fa-solid fa-chevron-down text-amber-600 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-3" class="hidden p-5 text-sm text-slate-600 bg-white border-t border-slate-100 leading-relaxed">
+                        होय, नक्कीच! हे ई-बुक खास नवशिक्या कॉन्ट्रॅक्टर्सना आणि इंजिनिअर्सना डोळ्यासमोर ठेवून स्टेप-बाय-स्टेप मार्गदर्शक म्हणून तयार केले आहे. त्यामुळे पहिल्यांदाच टेंडर भरणाऱ्यालाही सर्व प्रक्रिया स्पष्ट समजेल.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(4)" class="w-full flex items-center justify-between p-5 text-left bg-slate-50 hover:bg-slate-100 transition font-bold text-navy-950 text-sm sm:text-base cursor-pointer">
+                        <span>४. पेमेंट झाल्यानंतर काही तांत्रिक मदत लागल्यास संपर्क कसा साधावा?</span>
+                        <i id="faq-icon-4" class="fa-solid fa-chevron-down text-amber-600 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-4" class="hidden p-5 text-sm text-slate-600 bg-white border-t border-slate-100 leading-relaxed">
+                        पेमेंटनंतर ई-बुक उघडताना किंवा डाउनलोड करताना कोणतीही अडचण आल्यास तुम्ही Razorpay च्या पेमेंट पावतीसह आमच्या <strong class="font-english text-navy-950">+91 7875309442</strong> या WhatsApp नंबरवर संपर्क साधू शकता; आमची टीम तुम्हाला त्वरित मदत करेल.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER WITH RAZORPAY COMPLIANCE POLICIES -->
+    <footer class="bg-navy-950 text-slate-300 border-t border-slate-800 pt-14 pb-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+                <!-- Brand Info -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg bg-amber-500 flex items-center justify-center text-navy-950 font-extrabold">
+                            <i class="fa-solid fa-key"></i>
+                        </div>
+                        <div>
+                            <span class="font-bold text-lg text-white block leading-none">टेंडर गुरुकिल्ली</span>
+                            <span class="text-xs text-amber-400 font-english">Sirisha Enterprises</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        महाराष्ट्रातील नवीन व अनुभवी कॉन्ट्रॅक्टर्सना शासकीय टेंडर आणि GeM पोर्टलद्वारे व्यवसाय वृद्धीसाठी मार्गदर्शन करणारे विश्वासार्ह व्यासपीठ.
+                    </p>
+                </div>
+
+                <!-- Quick Links & Razorpay Compliance Policies -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">महत्त्वाचे दुवे आणि धोरणे (Policies)</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#chapters" class="hover:text-amber-400 transition">ई-बुकमधील प्रकरणे</a></li>
+                        <li><a href="#author" class="hover:text-amber-400 transition">लेखक परिचय (Er. Kalpesh S. Wagh)</a></li>
+                        <li><button onclick="openPolicyModal('terms')" class="hover:text-amber-400 transition text-left cursor-pointer">Terms & Conditions (अटी व शर्ती)</button></li>
+                        <li><button onclick="openPolicyModal('privacy')" class="hover:text-amber-400 transition text-left cursor-pointer">Privacy Policy (गोपनीयता धोरण)</button></li>
+                        <li><button onclick="openPolicyModal('refund')" class="hover:text-amber-400 transition text-left cursor-pointer">No-Refund Policy (परतावा धोरण)</button></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Details -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">संपर्क माहिती (Contact Us)</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-building text-amber-400 mt-1"></i>
+                            <span><strong class="text-white">सिरीषा एंटरप्रायझेस (Sirisha Enterprises)</strong><br>फेकरी, भुसावळ, जि. जळगाव, महाराष्ट्र - 425307</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-amber-400"></i>
+                            <a href="tel:+917875309442" class="hover:text-amber-400 font-english">+91 7875309442</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                            <a href="https://wa.me/917875309442?text=नमस्कार%20सर,%20मला%20'टेंडर%20गुरुकिल्ली'%20ई-बुक%20बद्दल%20माहिती%20हवी%20आहे." target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition">WhatsApp सपोर्ट (+91 7875309442)</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-amber-400"></i>
+                            <a href="mailto:waghk6102@gmail.com" class="hover:text-amber-400 font-english">waghk6102@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+                <p>© 2026 Sirisha Enterprises (Er. Kalpesh S. Wagh), Bhusawal, Maharashtra. सर्व हक्क राखीव.</p>
+                <div class="flex flex-wrap items-center gap-4">
+                    <button onclick="openPolicyModal('terms')" class="hover:text-slate-300 cursor-pointer">Terms</button>
+                    <span>•</span>
+                    <button onclick="openPolicyModal('privacy')" class="hover:text-slate-300 cursor-pointer">Privacy</button>
+                    <span>•</span>
+                    <button onclick="openPolicyModal('refund')" class="hover:text-slate-300 cursor-pointer">Refund Policy</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY MOBILE BOTTOM CTA BAR -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-navy-950/95 backdrop-blur-md border-t border-amber-500/40 px-4 py-3 flex items-center justify-between shadow-2xl">
+        <div>
+            <span class="text-[11px] text-slate-400 block leading-none">स्पेशल ऑफर <span class="line-through text-red-400 font-english">₹99</span></span>
+            <span class="text-xl font-extrabold text-amber-400 font-english">₹69 <span class="text-xs font-sans text-white font-normal">फक्त</span></span>
+        </div>
+        <a href="https://rzp.io/rzp/nKr1GCO" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-amber-400 to-amber-500 text-navy-950 font-extrabold text-sm px-5 py-3 rounded-xl shadow-gold-glow active:scale-95 flex items-center gap-2">
+            <span>आताच खरेदी करा (₹69)</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <!-- =====================================================================
+         RAZORPAY COMPLIANCE POLICY MODAL (Terms, Privacy, No-Refund Policy)
+         ===================================================================== -->
+    <div id="policy-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            <div class="bg-navy-950 text-white px-6 py-4 flex items-center justify-between border-b border-slate-800">
+                <h3 id="policy-modal-title" class="font-bold text-base sm:text-lg text-amber-400">धोरण माहिती</h3>
+                <button onclick="closePolicyModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="policy-modal-body" class="p-6 text-sm text-slate-700 space-y-3 leading-relaxed max-h-[70vh] overflow-y-auto">
+                <!-- Dynamic policy content injected by JS -->
+            </div>
+            <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+                <button onclick="closePolicyModal()" class="bg-navy-950 hover:bg-navy-800 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition cursor-pointer">
+                    बंद करा (Close)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for FAQ Accordion & Compliance Policy Modals -->
+    <script>
+        // Toggle FAQ Accordion
+        function toggleFaq(id) {
+            const content = document.getElementById(`faq-content-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // Policy Contents for Razorpay Compliance
+        const policies = {
+            terms: {
+                title: 'Terms & Conditions (अटी व शर्ती)',
+                body: `
+                    <p><strong>१. उत्पादनाचे स्वरूप:</strong> "टेंडर गुरुकिल्ली (Tender Gurukilli)" हे <strong>Sirisha Enterprises (Er. Kalpesh S. Wagh)</strong> द्वारे प्रकाशित केलेले एक डिजिटल शैक्षणिक ई-बुक (PDF मार्गदर्शक) आहे.</p>
+                    <p><strong>२. कॉपीराइट आणि वापर:</strong> हे ई-बुक केवळ खरेदीदाराच्या वैयक्तिक व व्यावसायिक ज्ञानासाठी आहे. या PDF फाईलची अनधिकृत कॉपी करणे, पुनर्प्रकाशन करणे किंवा व्यावसायिक फायद्यासाठी वितरण करणे कायद्याने गुन्हा आहे.</p>
+                    <p><strong>३. शैक्षणिक हेतू:</strong> या पुस्तकातील माहिती सरकारी व खाजगी टेंडर प्रक्रिया आणि GeM पोर्टल समजून घेण्यासाठी मार्गदर्शक म्हणून दिली आहे. टेंडर मिळणे हे संबंधित विभागाच्या अटी आणि बिडिंग दरांवर अवलंबून असते.</p>
+                    <p><strong>४. कार्यक्षेत्र:</strong> कोणत्याही कायदेशीर बाबींसाठी भुसावळ (जि. जळगाव, महाराष्ट्र) न्यायालय कार्यक्षेत्र राहील.</p>
+                `
+            },
+            privacy: {
+                title: 'Privacy Policy (गोपनीयता धोरण)',
+                body: `
+                    <p><strong>१. माहिती संकलन:</strong> आम्ही Razorpay पेमेंट गेटवेद्वारे केवळ ई-बुक डिलिव्हरी व पेमेंट पावतीसाठी तुमचे नाव, ईमेल आयडी आणि मोबाईल नंबर संकलित करतो.</p>
+                    <p><strong>२. पेमेंट सुरक्षा:</strong> तुमचे सर्व ऑनलाइन व्यवहार <strong>Razorpay</strong> च्या सुरक्षित एन्क्रिप्टेड सर्व्हरवरून पूर्ण होतात. आम्ही तुमच्या बँक खात्याची किंवा कार्ड/UPI ची कोणतीही गोपनीय माहिती साठवून ठेवत नाही.</p>
+                    <p><strong>३. माहितीचा वापर:</strong> तुमची संपर्क माहिती कोणत्याही तृतीय पक्षाला (Third Party) विकली किंवा शेअर केली जात नाही. ती केवळ ग्राहक सेवेसाठी वापरली जाते.</p>
+                `
+            },
+            refund: {
+                title: 'No-Refund & Cancellation Policy (परतावा धोरण)',
+                body: `
+                    <p><strong>१. डिजिटल प्रॉडक्ट धोरण:</strong> "टेंडर गुरुकिल्ली" हे एक डाउनलोड करण्यायोग्य डिजिटल PDF ई-बुक आहे. पेमेंट यशस्वी झाल्यानंतर ग्राहकाला त्वरित ई-बुकचा पूर्ण अ‍ॅक्सेस दिला जातो.</p>
+                    <p><strong>२. परतावा नाही (No-Refund):</strong> डिजिटल उत्पादनाच्या स्वरूपामुळे एकदा खरेदी पूर्ण झाल्यानंतर आणि ई-बुक अ‍ॅक्सेस मिळाल्यानंतर ऑर्डर रद्द करता येणार नाही किंवा कोणताही परतावा (Refund) दिला जाणार नाही.</p>
+                    <p><strong>३. तांत्रिक मदत:</strong> जर पेमेंट पूर्ण होऊनही तांत्रिक कारणामुळे PDF उघडण्यास अडचण आली, तर पेमेंट पावतीसह <strong>+91 7875309442</strong> या नंबरवर संपर्क साधावा; आम्ही ई-बुकची प्रत त्वरित उपलब्ध करून देऊ.</p>
+                `
+            }
+        };
+
+        function openPolicyModal(type) {
+            const modal = document.getElementById('policy-modal');
+            const titleEl = document.getElementById('policy-modal-title');
+            const bodyEl = document.getElementById('policy-modal-body');
+
+            if (policies[type]) {
+                titleEl.textContent = policies[type].title;
+                bodyEl.innerHTML = policies[type].body;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closePolicyModal() {
+            const modal = document.getElementById('policy-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('policy-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePolicyModal();
+            }
+        });
+    </script>
+</body>
+</html>
