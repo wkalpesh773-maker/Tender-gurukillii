@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://wkalpesh773-maker.github.io/Tender-gurukillii/sitemap.xml
