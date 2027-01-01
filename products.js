@@ -21,7 +21,7 @@ const PRODUCTS = [
       '13-page PDF, instant delivery on WhatsApp'
     ],
     price: 69,
-    oldPrice: 499,
+    oldPrice: 99,
     paymentLink: 'https://rzp.io/rzp/nKr1GCO',
     cta: 'Buy Now',
     note: 'Secure payment via Razorpay · PDF on WhatsApp'
