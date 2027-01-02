@@ -18,13 +18,13 @@ const PRODUCTS = [
       'GeM, Mahatenders, PWD and MSEDCL tender process',
       'Registration, DSC and document checklist',
       'BOQ, EMD and bid submission explained simply',
-      '13-page PDF, instant delivery on WhatsApp'
+      '13-page PDF · Payment zala ki PDF lagech open hoil'
     ],
     price: 69,
     oldPrice: 99,
     paymentLink: 'https://rzp.io/rzp/nKr1GCO',
     cta: 'Buy Now',
-    note: 'Secure payment via Razorpay · PDF on WhatsApp'
+    note: 'Secure payment via Razorpay · Payment zala ki PDF lagech open hoil'
   },
   {
     id: 'solar-gurukilli',
@@ -45,7 +45,7 @@ const PRODUCTS = [
     oldPrice: null,
     paymentLink: 'https://rzp.io/rzp/58diE4L',
     cta: 'Buy Now',
-    note: 'Secure payment via Razorpay · PDF on WhatsApp'
+    note: 'Secure payment via Razorpay · Payment zala ki PDF lagech open hoil'
   }
 ];
 
