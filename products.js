@@ -43,9 +43,9 @@ const PRODUCTS = [
     ],
     price: 69,
     oldPrice: null,
-    paymentLink: '#', // TODO: Replace "#" with the Solar Gurukilli payment link when available.
+    paymentLink: 'https://rzp.io/rzp/58diE4L',
     cta: 'Buy Now',
-    note: 'Payment link coming soon'
+    note: 'Secure payment via Razorpay · PDF on WhatsApp'
   }
 ];
 
